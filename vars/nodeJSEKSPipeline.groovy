@@ -10,8 +10,8 @@ def call (Map configMap){
         COURSE = "Jenkins"
         appVersion = ""
         ACC_ID = "611669940532"
-        PROJECT = "roboshop"
-        COMPONENT = "catalogue"
+        PROJECT = configMap.get("project")
+        COMPONENT = configMap.get("component")
     }
     options {
         timeout(time: 60, unit: 'MINUTES')
