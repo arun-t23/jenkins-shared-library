@@ -33,7 +33,7 @@ def call (Map configMap){
                                 aws eks update-kubeconfig --region ${REGION} --name ${PROJECT}-${deploy_to}
                                 kubectl get nodes
                                 sed -i "-s/IMAGE_VERSION/${appVersion}/g" values.yaml
-                                helm upgrade --install ${component} -f values-${deploy_to} -n ${PROJECT} --atomic --wait --timeout=5m .
+                                helm upgrade --install ${component} -f values-${deploy_to}.yaml -n ${PROJECT} --atomic --wait --timeout=5m .
                             """
                         }
                     }
