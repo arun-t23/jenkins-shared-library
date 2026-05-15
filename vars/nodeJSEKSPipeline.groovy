@@ -25,7 +25,7 @@ def call (Map configMap){
                 script{
                     def packageJSON = readJSON file: 'package.json'
                     env.appVersion = packageJSON.version
-                    echo "app version is: ${env.appVersion}"
+                    echo "app version is: ${appVersion}"
                 }
             }
         }
@@ -62,7 +62,7 @@ def call (Map configMap){
         stage('Trigger DEV Deploy') {
             steps {
                 script {
-                    build job: '../catalogue-deploy',
+                    build job: "../${COMPONENT}-deploy",
                         wait: false,
                         propagete: false,
                         parameters: [
