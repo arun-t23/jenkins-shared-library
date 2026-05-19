@@ -24,7 +24,7 @@ def call (Map configMap){
         // }
         // This is build section
         Stages  {
-            stage   {
+            stage('Deploy'){
                 steps   {
                     scrpit  {
                         withAWS(region:'us-east-1',credentials:'aws-creds') {
@@ -33,9 +33,23 @@ def call (Map configMap){
                                 aws eks update-kubeconfig --region ${REGION} --name ${PROJECT}-${deploy_to}
                                 kubectl get nodes
                                 sed -i "-s/IMAGE_VERSION/${appVersion}/g" values.yaml
-                                helm upgrade --install ${component} -f values-${deploy_to}.yaml -n ${PROJECT} --atomic --wait --timeout=5m .
+                                # helm upgrade --install ${component} -f values-${deploy_to}.yaml -n ${PROJECT} --atomic --wait --timeout=5m .
+                                kubectl apply -f ${component}-${deploy_to}.yaml
                             """
                         }
+                    }
+                }
+
+            }
+            stage('Functional Testing'){
+                when{
+                    expression { deploy_to == "dev" }
+                }
+                steps{
+                    script{
+                        sh """
+                            echo "functional tests in DEV environment"
+                        """
                     }
                 }
 
